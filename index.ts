@@ -360,6 +360,10 @@ export default function (pi: ExtensionAPI) {
       cwd: ctx.cwd,
       agentDir,
       additionalSkillPaths,
+      // Skills only: loading extensions would rerun every extension factory
+      // outside a session. Extension-provided skills (resources_discover) never
+      // reach this loader anyway; only a live session collects them.
+      noExtensions: true,
     });
     await loader.reload();
     cachedSkills = loader.getSkills().skills;

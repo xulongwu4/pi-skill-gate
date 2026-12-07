@@ -17,7 +17,16 @@
   fell back to forcing a rewritten prompt. Only `<skill>` entries inside
   `<available_skills>` blocks whose tags sit on their own lines are removed
   (a block left empty is dropped); other prompt text is left as is.
-- 12 new tests (237 total, up from 225)
+- **Skill scan no longer reruns every extension** — the `session_start` skill
+  scan builds its `DefaultResourceLoader` with `noExtensions: true`. Before,
+  `reload()` ran every installed extension's factory a second time outside
+  any session; an extension that announces an in-process service (e.g.
+  pi-multiprovider) then left a never-initialized copy behind for its
+  followers, so pi-quotas' `/quotas` showed "No configured providers". The
+  skill list is unchanged: package and settings skills come from package
+  resolution, and extension-provided (`resources_discover`) skills never
+  reached this loader.
+- 13 new tests (238 total, up from 225)
 
 ## 0.9.0 — 2026-06-28
 
